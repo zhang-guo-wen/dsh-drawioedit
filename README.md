@@ -1,39 +1,34 @@
+---
+description: "在 DeepSeek Harness 侧栏里用离线 draw.io 编辑器直接改 .drawio"
+kind: "plugin-readme"
+---
+
 # dsh-drawioedit
 
-English | [中文](README.zh.md)
+[English](<README.en.md>)
 
-A trimmed upstream draw.io editor integrated into the DeepSeek Harness Web Sidebar, with offline `.drawio` editing and automatic saving back to the original file.
+## 背景
 
-In the plugin list, display names and descriptions follow the Harness language setting in English or Chinese (English is the default fallback); English names use the package name without its npm scope, Chinese names describe the purpose, and installation still uses the unchanged real package name.
+**在侧栏里直接改图。**
 
-![A .drawio diagram open in the sidebar editor](docs/example.png)
+改 `.drawio` 通常要开 draw.io、导出、再替换文件。这个插件把裁剪过的上游 draw.io 编辑器装进 Web 侧栏，打开文件就能改，改完自动写回原文件。
 
-## Install
+## 截图
+
+![侧栏编辑器里的 .drawio 图](<docs/example.png>)
+
+## 安装
 
 ```sh
 npx @deepseek-ai/dsh plugin --profile web add @guowenzhang/dsh-drawioedit
 ```
 
-Restart the host after installation.
+装完重启宿主，从文件树打开 `.drawio` 文件即进入编辑器。
 
-## What this plugin adds
+## 特点
 
-- **Sidebar integration**: connects the upstream editor to the DSH file tree and sidebar tabs to edit workspace `.drawio` files directly. Chinese file names display correctly, with no separate online editor or diagram upload required. The tab type claims files by address shape (`dsh-resource://file/**/*.drawio`), so a co-installed third-party sidebar that ships its own source editor (better-sidebar, for instance) still opens `.drawio` in the diagram editor by default; inside that workbench the editor also offers a Diagram / Source switch.
-- **Package trimming**: removes server-side Java resources, uncompressed development sources, specialist stencil packs, and their icons and templates. Rebuilds a trimmed stencil bundle and cleans the template index while retaining everyday drawing tools. The trimmed local package is **12.1 MB compressed / 42.7 MiB unpacked** (`npm pack --dry-run`; the published version may differ).
-- **Automatic saving**: bridges the editor to the host's file service, detects diagram changes, and writes them back to the original file without exporting, downloading, and replacing it manually. Saves run sequentially, retaining only the newest pending changes; the plugin's own line above the frame shows **Saving…** or **Renaming…** while one of those is in flight, and a landed write is confirmed by the editor's own toolbar instead, so nothing moves the editor as changes land.
-- **Permission and conflict protection**: saves respect the session's workspace permissions and check file versions to avoid silently overwriting changes made by an agent or another program while the editor is open. Permission denials, version conflicts, and other save failures are shown in the tab, and a file the plugin could not read offers **Retry** in place.
-- **Offline operation**: bundles the editor resources and disables cloud integrations, so startup does not load third-party services.
-
-## Usage
-
-1. Open a `.drawio` file from the file tree to enter the sidebar editor.
-2. Edit the diagram. Changes are saved automatically to the original file; check the editor for its saved status.
-3. **Save / Ctrl+S** triggers a manual save, **Save As** renames the file in its current directory, and **Export as** downloads a copy.
-
-## Retained shapes and limitations
-
-General and basic shapes, arrows, flowcharts, ER, UML, BPMN, DFD, C4, freehand drawing, and sketch styling are available. Specialist cloud and network stencil packs are excluded; diagrams using them may display incorrectly.
-
-## License
-
-Apache-2.0. See [NOTICE](NOTICE) for bundled editor terms. Not affiliated with draw.io Ltd. Build and troubleshooting details are in [AGENTS.md](AGENTS.md).
+1. **侧栏就地编辑**：接上 DSH 文件树与标签页，中文文件名正常显示，不用上传到在线编辑器。
+2. **自动保存回原文件**：改动自动写回，也可以 `Ctrl+S` 手动保存、另存为或导出副本。
+3. **保存有保护**：遵守会话权限并校验文件版本，别人或模型改过同一文件会报冲突而不是静默覆盖。
+4. **离线可用**：编辑器资源随包分发、关掉云集成，启动不连第三方服务。
+5. **图形够日常用**：常规图形、箭头、流程图、ER、UML、BPMN、手绘都保留；云与网络专用图形包裁掉。
