@@ -23,7 +23,12 @@ Changing a `.drawio` file usually means opening draw.io, exporting and replacing
 npx @deepseek-ai/dsh plugin --profile web add @guowenzhang/dsh-drawioedit
 ```
 
-Restart the host, then open a `.drawio` file from the file tree.
+Restart the host, then open a `.drawio` file from the DSH file tree in a session. You can also install either of these plugins in the same Web profile:
+
+- [Better Sidebar](https://github.com/omdsh-dev/DSH-better-sidebar) (upstream `dsh-better-sidebar` 0.32.1): click a `.drawio` file in its right-hand file tree to hand it off to DrawEdit in a native DSH tab. See the [integration and recommendation issue](https://github.com/omdsh-dev/DSH-better-sidebar/issues/1244).
+- [Workspace Explorer](https://github.com/Jiyr0119/dsh-workspace-explorer) (`@jiyr0119/dsh-workspace-explorer`, 0.10.0+): right-click a `.drawio` file and choose **Preview in sidebar**. The eye button still opens Workspace Explorer's own text preview, not DrawEdit. See the [integration and recommendation issue](https://github.com/Jiyr0119/dsh-workspace-explorer/issues/2).
+
+Both entry points use DSH's native file-type registry without a dependency between plugins. With the versions above installed together on DSH Web 0.2.2-rc.5, both opened the diagram canvas, let us edit a label, and saved it back to the original file with `Ctrl+S`.
 
 ## Features
 

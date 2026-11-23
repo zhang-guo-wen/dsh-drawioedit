@@ -23,7 +23,12 @@ kind: "plugin-readme"
 npx @deepseek-ai/dsh plugin --profile web add @guowenzhang/dsh-drawioedit
 ```
 
-装完重启宿主，从文件树打开 `.drawio` 文件即进入编辑器。
+装完重启宿主，在会话中从 DSH 文件树打开 `.drawio` 文件。也可与下面任一插件装在同一个 Web profile：
+
+- [Better Sidebar](https://github.com/omdsh-dev/DSH-better-sidebar)（上游 `dsh-better-sidebar` 0.32.1）：从它的右侧文件树点击 `.drawio`，通过 DSH 原生标签页交给 DrawEdit。参见[兼容与推荐议题](https://github.com/omdsh-dev/DSH-better-sidebar/issues/1244)。
+- [Workspace Explorer](https://github.com/Jiyr0119/dsh-workspace-explorer)（`@jiyr0119/dsh-workspace-explorer`，0.10.0 起）：右键 `.drawio`，选「在侧栏预览」。文件名前的眼睛仍是该插件自己的文本预览，不会打开 DrawEdit。参见[兼容与推荐议题](https://github.com/Jiyr0119/dsh-workspace-explorer/issues/2)。
+
+这两条入口复用 DSH 原生文件类型注册表，不需要插件间依赖。在 DSH Web 0.2.2-rc.5 中，已与上述版本联装实测：打开图形画布、修改文字并按 `Ctrl+S` 保存回原文件。
 
 ## 特点
 
